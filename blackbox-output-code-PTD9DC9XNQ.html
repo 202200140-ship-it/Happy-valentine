@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, Ahmed!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #fecfef);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #e91e63;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1.2em;
+            margin: 20px 0;
+        }
+        .game-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .hearts {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .heart {
+            font-size: 2em;
+            cursor: pointer;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+        .heart:hover {
+            transform: scale(1.2);
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d, #c44569);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .message {
+            font-size: 1.5em;
+            color: #e91e63;
+            opacity: 0;
+            transition: opacity 1s;
+            margin-top: 20px;
+        }
+        .show {
+            opacity: 1;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Valentine's Day, Ahmed Ghobary! 💖</h1>
+    <p>Hey Ahmed, I made this just for you. Let's play a little game to see how much love is in the air!</p>
+    
+    <div class="game-container">
+        <h2>Love Meter Game</h2>
+        <p>Click the hearts to fill the love meter and reveal a special message!</p>
+        <div class="hearts">
+            <span class="heart" onclick="clickHeart()">❤️</span>
+            <span class="heart" onclick="clickHeart()">💛</span>
+            <span class="heart" onclick="clickHeart()">💚</span>
+            <span class="heart" onclick="clickHeart()">💙</span>
+            <span class="heart" onclick="clickHeart()">💜</span>
+            <span class="heart" onclick="clickHeart()">🧡</span>
+            <span class="heart" onclick="clickHeart()">🤍</span>
+            <span class="heart" onclick="clickHeart()">🤎</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+        <div class="message" id="message">You are my everything, Ahmed! I love you more than words can say. Happy Valentine's Day! 😘</div>
+    </div>
+    
+    <div class="footer">
+        Made with love for Ahmed Ghobary 💕
+    </div>
+
+    <script>
+        let clicks = 0;
+        const totalHearts = 8;
+        const progressBar = document.getElementById('progress');
+        const message = document.getElementById('message');
+
+        function clickHeart() {
+            clicks++;
+            const percentage = (clicks / totalHearts) * 100;
+            progressBar.style.width = percentage + '%';
+            
+            if (clicks >= totalHearts) {
+                message.classList.add('show');
+            }
+        }
+    </script>
+</body>
+</html>
